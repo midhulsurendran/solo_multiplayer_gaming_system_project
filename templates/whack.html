@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Whack</title>
+    <style>
+        body { background: #2c3e50; color: white; text-align: center; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; font-family: sans-serif; }
+        .grid { display: grid; grid-template-columns: repeat(3, 100px); gap: 10px; }
+        .hole { width: 100px; height: 100px; background: #34495e; border-radius: 50%; position: relative; overflow: hidden; }
+        .mole { width: 80%; height: 80%; background: #e67e22; border-radius: 50%; position: absolute; bottom: -100%; left: 10%; transition: bottom 0.2s; cursor: pointer; }
+        .hole.up .mole { bottom: 0; }
+        .rules-btn { position: absolute; top: 20px; right: 20px; background: #f1c40f; border: none; padding: 10px; cursor: pointer; border-radius: 5px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
+        .modal-box { background: #34495e; margin: 20% auto; padding: 20px; width: 300px; border: 2px solid gold; position: relative; }
+        .back-btn { position: absolute; top: 20px; left: 20px; background: #e74c3c; color: white; padding: 10px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">⬅ Menu</a>
+    <button class="rules-btn" onclick="toggle()">❓ Rules</button>
+    <h1>Score: <span id="sc">0</span></h1>
+    <div class="grid"><div class="hole"><div class="mole" onclick="hit(this)"></div></div><div class="hole"><div class="mole" onclick="hit(this)"></div></div><div class="hole"><div class="mole" onclick="hit(this)"></div></div><div class="hole"><div class="mole" onclick="hit(this)"></div></div><div class="hole"><div class="mole" onclick="hit(this)"></div></div><div class="hole"><div class="mole" onclick="hit(this)"></div></div></div>
+    <button onclick="start()" style="margin-top:20px; padding:10px; background:#2ecc71; border:none; color:white; border-radius:5px;">Start</button>
+    <div id="modal" class="modal-overlay"><div class="modal-box"><span onclick="toggle()" style="position:absolute;top:5px;right:10px;cursor:pointer;color:red;">&times;</span><h2>Rules</h2><p>Hit moles!</p></div></div>
+    <script>
+        const h=document.querySelectorAll('.hole'); let last, timeUp, sc=0;
+        function rnd(min,max){return Math.round(Math.random()*(max-min)+min)}
+        function rH(){const i=Math.floor(Math.random()*h.length);const hole=h[i];if(hole===last)return rH();last=hole;return hole;}
+        function peep(){const t=rnd(500,1000);const hole=rH();hole.classList.add('up');setTimeout(()=>{hole.classList.remove('up');if(!timeUp)peep()},t)}
+        function start(){document.getElementById('sc').innerText=0;sc=0;timeUp=false;peep();setTimeout(()=>timeUp=true,15000)}
+        function hit(m){if(!m.parentNode.classList.contains('up'))return;sc++;m.parentNode.classList.remove('up');document.getElementById('sc').innerText=sc}
+        function toggle(){const m=document.getElementById('modal');m.style.display=m.style.display==='block'?'none':'block';}
+    </script>
+</body>
+</html>

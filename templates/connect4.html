@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Connect 4</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='connect4.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <div class="info-panel">
+            <h1>Connect 4</h1>
+            <h2 id="turn-indicator" style="color: #e74c3c;">Player 1 (Red)</h2>
+            <button onclick="location.reload()" style="background:#2ecc71; border:none; color:white; padding:10px; border-radius:5px; cursor:pointer; width:100%;">Restart</button>
+            <br><br>
+            <a href="/" style="color:#ccc; text-decoration:none;">⬅ Back</a>
+            <br><br>
+            <button onclick="document.getElementById('rulesModal').style.display='flex'" style="background:gold; border:none; padding:10px; cursor:pointer; width:100%;">❓ Rules</button>
+        </div>
+
+        <div class="board-wrapper">
+            <div class="column-selectors" id="column-selectors">
+                </div>
+            
+            <div class="connect4-board" id="board">
+                </div>
+        </div>
+    </div>
+
+    <div id="winModal" class="win-modal">
+        <div class="trophy-container">
+            <span style="font-size:80px;">🏆</span>
+            <div id="winnerText" class="winner-text">WINNER!</div>
+            <button onclick="location.reload()" style="margin-top:20px; padding:10px 20px; cursor:pointer;">Play Again</button>
+        </div>
+    </div>
+    
+    <div id="rulesModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="document.getElementById('rulesModal').style.display='none'">&times;</span>
+            <h2>Rules</h2>
+            <ul style="text-align:left;"><li>Connect 4 chips in a row.</li><li>Horizontal, Vertical, Diagonal.</li></ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='connect4.js') }}"></script>
+</body>
+</html>

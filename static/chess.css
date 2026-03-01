@@ -1,0 +1,143 @@
+/* ================= GLOBAL RESET ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #2c3e50;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    
+    /* CENTERING MAGIC */
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    min-height: 100vh;       /* Full Screen Height */
+}
+
+/* ================= GAME LAYOUT ================= */
+.game-container {
+    display: flex;
+    flex-direction: row;     /* Side-by-side */
+    justify-content: center;
+    align-items: center;
+    gap: 50px;               /* Space between items */
+    
+    background: rgba(0, 0, 0, 0.2); /* Container Frame */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* ================= CHESS BOARD ================= */
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 60px); /* 8 cols x 60px */
+    grid-template-rows: repeat(8, 60px);    /* 8 rows x 60px */
+    width: 480px;  /* 8 * 60 */
+    height: 480px; /* 8 * 60 */
+    
+    border: 12px solid #5d4037; /* Wood border */
+    background-color: #eee;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    user-select: none; /* Prevent text selection on clicks */
+}
+
+.square {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 42px; /* Large Pieces */
+    cursor: pointer;
+    position: relative;
+}
+
+/* Square Colors */
+.light { background-color: #f0d9b5; color: black; }
+.dark { background-color: #b58863; color: black; }
+
+/* Interaction Styles */
+.selected { 
+    background-color: #f1c40f !important; /* Yellow highlight */
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* ================= SIDEBAR PANEL ================= */
+.info-panel {
+    width: 260px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 15px;
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 { color: #f1c40f; margin-bottom: 10px; font-size: 2.5rem; }
+h2#turn-indicator { color: white; margin-bottom: 20px; font-size: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; width: 100%; }
+
+/* AI Button */
+#ai-btn {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    background: #8e44ad;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.2s;
+}
+#ai-btn:hover { background: #9b59b6; transform: translateY(-2px); }
+
+/* ================= MODALS & BUTTONS ================= */
+.back-btn { 
+    display: inline-block; 
+    margin-top: 20px;
+    color: #bdc3c7; 
+    text-decoration: none; 
+    font-weight: bold; 
+    font-size: 14px;
+}
+.back-btn:hover { color: white; }
+
+.rules-btn { 
+    margin-top: 10px;
+    background: #f1c40f; color: #2c3e50; border: none; 
+    padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: bold; 
+    width: 100%;
+}
+
+/* Modal Overlay (Shared Logic) */
+.modal-overlay, .win-modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.85); z-index: 3000;
+    justify-content: center; align-items: center;
+    flex-direction: column;
+}
+
+/* Rules Box */
+.modal-box {
+    background: #34495e; color: white; padding: 30px; width: 350px;
+    border: 2px solid #f1c40f; border-radius: 10px; position: relative;
+    text-align: left; line-height: 1.6;
+}
+.close-btn { position: absolute; top: 10px; right: 15px; color: #e74c3c; cursor: pointer; font-size: 24px; font-weight: bold; }
+
+/* Trophy Animation */
+.trophy-container { text-align: center; animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+.trophy-icon { font-size: 100px; display: block; margin-bottom: 10px; filter: drop-shadow(0 0 15px gold); }
+.winner-text { font-size: 40px; color: #f1c40f; font-weight: bold; text-transform: uppercase; text-shadow: 2px 2px 0 #000; }
+.restart-btn { background: #e74c3c; color: white; border: none; padding: 12px 30px; font-size: 18px; border-radius: 30px; cursor: pointer; margin-top: 20px; font-weight: bold; }
+.restart-btn:hover { background: #c0392b; transform: scale(1.05); }
+
+@keyframes popIn { 0% { transform: scale(0); } 80% { transform: scale(1.1); } 100% { transform: scale(1); } }

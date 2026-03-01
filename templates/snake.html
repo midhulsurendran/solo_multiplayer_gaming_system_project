@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Snake & Ladder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <a href="/" class="back-btn">⬅ Menu</a>
+    
+    <button class="rules-btn" onclick="toggleRules()">❓ Rules</button>
+
+    <div class="main-container">
+        <div class="board-wrapper">
+            <div class="board" id="board">
+                </div>
+        </div>
+
+        <div class="controls">
+            <h1>🐍 vs 🪜</h1>
+            
+            <div class="mode-selector">
+                <h3>🤖 Game Mode</h3>
+                <select id="gameMode" onchange="setGameMode()">
+                    <option value="pvp">Player vs Player</option>
+                    <option value="pvc">Player vs Computer</option>
+                </select>
+            </div>
+
+            <div class="level-selector">
+                <h3>🔥 Difficulty</h3>
+                <select id="levelSelect" onchange="changeLevel()">
+                    <option value="medium">Normal (100 Steps)</option>
+                    <option value="easy">Easy (50 Steps)</option>
+                    <option value="hard">Hard (More Snakes)</option>
+                </select>
+            </div>
+            
+            <hr style="opacity: 0.2; margin: 15px 0;">
+
+            <div class="player-info active" id="p1-panel">
+                <h2>Player 1 (Red)</h2>
+                <p>Pos: <span id="p1-pos">1</span></p>
+            </div>
+
+            <div class="player-info" id="p2-panel">
+                <h2>Player 2 (Blue/AI)</h2>
+                <p>Pos: <span id="p2-pos">1</span></p>
+            </div>
+
+            <div class="dice-area">
+                <button onclick="rollDice()" id="rollBtn">ROLL DICE 🎲</button>
+                <div id="diceResult">🎲 -</div>
+                <p id="gameStatus">Player 1's Turn</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="winModal" class="win-modal">
+        <div class="trophy-container">
+            <span class="trophy-icon">🏆</span>
+            <div id="winnerText" class="winner-text">PLAYER WINS!</div>
+            <button class="restart-btn" onclick="location.reload()">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <div id="rulesModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="toggleRules()">&times;</span>
+            <h2>🐍 Rules</h2>
+            <ul>
+                <li><strong>Goal:</strong> Reach the final square (100).</li>
+                <li><strong>🪜 Ladders:</strong> Climb UP if you land at the bottom.</li>
+                <li><strong>🐍 Snakes:</strong> Slide DOWN if you land on the head.</li>
+                <li><strong>AI Mode:</strong> The computer moves automatically.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script>
+        function toggleRules() {
+            const m = document.getElementById('rulesModal');
+            m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+        }
+    </script>
+</body>
+</html>

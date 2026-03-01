@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ultimate Game Arcade</title>
+    <style>
+        body { background-color: #2c3e50; color: white; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: #f1c40f; font-size: 3rem; margin: 0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .section-title { width: 100%; max-width: 900px; border-bottom: 2px solid rgba(255,255,255,0.1); margin: 30px 0 20px 0; color: #ecf0f1; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 2px; }
+        .menu-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1000px; }
+        .card { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; text-align: center; border: 2px solid transparent; transition: 0.3s; cursor: pointer; height: 140px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .card:hover { border-color: #f1c40f; transform: translateY(-5px); background: rgba(255,255,255,0.2); }
+        .icon { font-size: 50px; display: block; margin-bottom: 10px; }
+        a { text-decoration: none; color: white; font-weight: bold; font-size: 18px; }
+        .snake-card:hover { border-color: #2ecc71; } .chess-card:hover { border-color: #ecf0f1; } .ludo-card:hover { border-color: #e74c3c; } .c4-card:hover { border-color: #3498db; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎮 Ultimate Arcade</h1>
+        <p>B.Sc Final Year Project</p>
+    </header>
+
+    <div class="section-title">Strategy & Multiplayer</div>
+    <div class="menu-container">
+        <a href="/snake"><div class="card snake-card"><span class="icon">🐍</span>Snake & Ladder</div></a>
+        <a href="/chess"><div class="card chess-card"><span class="icon">♟️</span>Chess AI</div></a>
+        <a href="/ludo"><div class="card ludo-card"><span class="icon">🎲</span>Ludo Master</div></a>
+        <a href="/connect4"><div class="card c4-card"><span class="icon">🔴</span>Connect 4</div></a>
+    </div>
+
+    <div class="section-title">Solo Arcade</div>
+    <div class="menu-container">
+        <a href="/tictactoe"><div class="card"><span class="icon">⭕</span>Tic-Tac-Toe</div></a>
+        <a href="/memory"><div class="card"><span class="icon">🧩</span>Memory Flip</div></a>
+        <a href="/rps"><div class="card"><span class="icon">✌️</span>R.P.S</div></a>
+        <a href="/whack"><div class="card"><span class="icon">🔨</span>Whack-a-Mole</div></a>
+    </div>
+</div>
+</body>
+</html>

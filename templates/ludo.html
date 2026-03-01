@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ludo Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='ludo.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <div class="info-panel">
+            <h1>Ludo Master</h1>
+            <a href="/" style="color: #ccc; text-decoration: none;">⬅ Back</a>
+            <hr>
+            <select id="num-players" onchange="resetGame()" style="width:100%; padding: 5px; margin-bottom: 10px;">
+                <option value="2">2 Players</option>
+                <option value="4" selected>4 Players</option>
+            </select>
+            <h2 id="turn-text" style="color: #ff4757;">RED'S TURN</h2>
+            <div class="dice-container" id="dice-visual">🎲</div>
+            <button id="roll-btn" onclick="rollDice()">ROLL DICE</button>
+            <p id="msg">Roll 6 to Open!</p>
+            <button onclick="document.getElementById('rulesModal').style.display='flex'">❓ Rules</button>
+        </div>
+
+        <div class="ludo-board" id="board">
+            <div class="base red-base">
+                <div class="base-box"><div class="token-slot" id="base-red-0"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-red-1"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-red-2"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-red-3"></div></div>
+            </div>
+            <div class="base green-base">
+                <div class="base-box"><div class="token-slot" id="base-green-0"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-green-1"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-green-2"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-green-3"></div></div>
+            </div>
+            <div class="base yellow-base">
+                <div class="base-box"><div class="token-slot" id="base-yellow-0"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-yellow-1"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-yellow-2"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-yellow-3"></div></div>
+            </div>
+            <div class="base blue-base">
+                <div class="base-box"><div class="token-slot" id="base-blue-0"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-blue-1"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-blue-2"></div></div>
+                <div class="base-box"><div class="token-slot" id="base-blue-3"></div></div>
+            </div>
+            <div class="home-center">
+                <div id="home-red" style="position:absolute; top:2px; left:2px;"></div>
+                <div id="home-green" style="position:absolute; top:2px; right:2px;"></div>
+                <div id="home-yellow" style="position:absolute; bottom:2px; right:2px;"></div>
+                <div id="home-blue" style="position:absolute; bottom:2px; left:2px;"></div>
+                🏆
+            </div>
+            </div>
+    </div>
+
+    <div id="winModal" class="win-modal">
+        <div class="trophy-container">
+            <span style="font-size:80px;">🏆</span>
+            <div id="winnerText" class="winner-text">WINNER!</div>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+    <div id="rulesModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="document.getElementById('rulesModal').style.display='none'">&times;</span>
+            <h2>Rules</h2>
+            <ul style="text-align: left;"><li>Roll 6 to open.</li><li>Land on enemies to cut.</li></ul>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='ludo.js') }}"></script>
+</body>
+</html>

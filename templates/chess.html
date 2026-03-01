@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chess</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='chess.css') }}">
+</head>
+<body>
+    <div class="game-container">
+        <div class="info-panel">
+            <h1>Chess</h1>
+            <h2 id="turn-indicator">Turn: White</h2>
+            <button onclick="toggleAI()" id="ai-btn" style="width:100%; padding:10px; margin:10px 0; background:#8e44ad; color:white; border:none; border-radius:5px; cursor:pointer;">Enable AI (OFF)</button>
+            <a href="/" class="back-btn">⬅ Menu</a>
+            <button class="rules-btn" onclick="toggleRules()">❓ Rules</button>
+        </div>
+        <div class="board" id="chessBoard"></div>
+    </div>
+    <div id="rulesModal" class="modal-overlay"><div class="modal-box"><span class="close-btn" onclick="toggleRules()">&times;</span><h2>Rules</h2><ul><li>Capture King to win.</li><li>White moves first.</li><li>AI plays Black.</li></ul></div></div>
+    <script src="{{ url_for('static', filename='chess.js') }}"></script>
+    <script>function toggleRules(){const m=document.getElementById('rulesModal');m.style.display=(m.style.display==='block')?'none':'block';}</script>
+    <div id="winModal" class="win-modal">
+    <div class="trophy-container">
+        <span class="trophy-icon">🏆</span>
+        <div id="winnerText" class="winner-text">PLAYER WINS!</div>
+        <button class="restart-btn" onclick="location.reload()">PLAY AGAIN</button>
+    </div>
+</div>
+</body>
+</html>

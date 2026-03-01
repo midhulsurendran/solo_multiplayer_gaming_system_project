@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>RPS</title>
+    <style>
+        body { background: #2c3e50; color: white; text-align: center; height: 100vh; display: flex; flex-direction: column; justify-content: center; font-family: sans-serif; }
+        .choice { font-size: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; padding: 20px; margin: 10px; cursor: pointer; border: none; }
+        .choice:hover { background: rgba(255,255,255,0.2); }
+        .rules-btn { position: absolute; top: 20px; right: 20px; background: #f1c40f; border: none; padding: 10px; cursor: pointer; border-radius: 5px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); }
+        .modal-box { background: #34495e; margin: 20% auto; padding: 20px; width: 300px; border: 2px solid gold; position: relative; }
+        .back-btn { position: absolute; top: 20px; left: 20px; background: #e74c3c; color: white; padding: 10px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <a href="/" class="back-btn">⬅ Menu</a>
+    <button class="rules-btn" onclick="toggle()">❓ Rules</button>
+    <h1>Rock Paper Scissors</h1>
+    <div>You: <span id="us">0</span> | Comp: <span id="cs">0</span></div>
+    <h2 id="res">Choose!</h2>
+    <div><button class="choice" onclick="play('✊')">✊</button><button class="choice" onclick="play('✋')">✋</button><button class="choice" onclick="play('✌️')">✌️</button></div>
+    <div id="modal" class="modal-overlay"><div class="modal-box"><span onclick="toggle()" style="position:absolute;top:5px;right:10px;cursor:pointer;color:red;">&times;</span><h2>Rules</h2><p>Rock beats Scissors, etc.</p></div></div>
+    <script>
+        let u=0,c=0;
+        function play(h){ const cp=['✊','✋','✌️'][Math.floor(Math.random()*3)]; let r=""; 
+        if(h===cp)r="Draw!"; else if((h==='✊'&&cp==='✌️')||(h==='✋'&&cp==='✊')||(h==='✌️'&&cp==='✋')){u++;r="Win!";} else{c++;r="Lose!";}
+        document.getElementById('res').innerText=`${h} vs ${cp} - ${r}`; document.getElementById('us').innerText=u; document.getElementById('cs').innerText=c; }
+        function toggle(){const m=document.getElementById('modal');m.style.display=m.style.display==='block'?'none':'block';}
+    </script>
+</body>
+</html>
